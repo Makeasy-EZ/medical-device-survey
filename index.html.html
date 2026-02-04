@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>의료기기 글로벌 협력연구 수요조사 설문지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .survey-header {
+            background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 16px 16px 0 0;
+            text-align: center;
+        }
+        
+        .survey-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .survey-header .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .survey-body {
+            background: white;
+            padding: 40px;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .intro-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1F4E79;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .intro-box p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+        
+        .intro-box p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .response-guide {
+            background: #e8f4fd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            color: #1F4E79;
+        }
+        
+        .part-header {
+            background: #1F4E79;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            margin: 35px 0 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #fafbfc;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .question-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #1F4E79;
+        }
+        
+        .question-text {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .response-type {
+            background: #C00000;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .question-note {
+            font-size: 13px;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .options.single-column {
+            grid-template-columns: 1fr;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: #1F4E79;
+            background: #f0f7ff;
+        }
+        
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #1F4E79;
+            flex-shrink: 0;
+        }
+        
+        .option label {
+            cursor: pointer;
+            font-size: 14px;
+            flex: 1;
+        }
+        
+        .option.other-option {
+            grid-column: 1 / -1;
+        }
+        
+        .option.other-option input[type="text"] {
+            flex: 1;
+            border: none;
+            border-bottom: 1px solid #ccc;
+            padding: 5px;
+            margin-left: 10px;
+            font-size: 14px;
+            background: transparent;
+        }
+        
+        .option.other-option input[type="text"]:focus {
+            outline: none;
+            border-bottom-color: #1F4E79;
+        }
+        
+        .option-description {
+            font-size: 12px;
+            color: #888;
+            margin-left: 30px;
+            margin-top: 2px;
+        }
+        
+        /* Likert Scale */
+        .likert-container {
+            margin-top: 15px;
+        }
+        
+        .likert-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .likert-scale {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .likert-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .likert-option input[type="radio"] {
+            width: 24px;
+            height: 24px;
+            margin-bottom: 8px;
+            accent-color: #1F4E79;
+        }
+        
+        .likert-option span {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1F4E79;
+        }
+        
+        /* Textarea */
+        .textarea-container {
+            margin-top: 15px;
+        }
+        
+        .textarea-container textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .textarea-container textarea:focus {
+            outline: none;
+            border-color: #1F4E79;
+            box-shadow: 0 0 0 3px rgba(31, 78, 121, 0.1);
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #fff8e6;
+            border: 1px solid #ffd966;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+        
+        .info-box-title {
+            font-weight: bold;
+            color: #996600;
+            margin-bottom: 8px;
+        }
+        
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+        }
+        
+        .info-box li {
+            margin-bottom: 4px;
+        }
+        
+        /* Thank you section */
+        .thank-you {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            margin: 40px 0 30px 0;
+        }
+        
+        .thank-you p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1F4E79;
+        }
+        
+        /* Respondent Info */
+        .respondent-info {
+            margin-top: 30px;
+        }
+        
+        .respondent-info h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .info-table th,
+        .info-table td {
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .info-table th {
+            background: #e8f4fd;
+            width: 120px;
+            font-weight: bold;
+            color: #1F4E79;
+        }
+        
+        .info-table td input {
+            width: 100%;
+            border: none;
+            padding: 5px;
+            font-size: 14px;
+        }
+        
+        .info-table td input:focus {
+            outline: none;
+        }
+        
+        /* Submit Button */
+        .submit-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 100%);
+            color: white;
+            border: none;
+            padding: 15px 60px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(31, 78, 121, 0.3);
+        }
+        
+        /* Reference Note */
+        .reference-note {
+            font-size: 12px;
+            color: #888;
+            font-style: italic;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        /* Conditional Section Styles */
+        .conditional-section {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f7ff;
+            border: 2px solid #2E75B6;
+            border-radius: 12px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        .conditional-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .conditional-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #2E75B6;
+        }
+        
+        .conditional-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .badge-advanced { background: #0066CC; }
+        .badge-medical { background: #00875A; }
+        .badge-tech { background: #6554C0; }
+        .badge-public { background: #DE350B; }
+        
+        .conditional-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1F4E79;
+        }
+        
+        .sub-question {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .sub-question:last-child {
+            margin-bottom: 0;
+        }
+        
+        .sub-question-title {
+            font-size: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        
+        .sub-question-number {
+            font-weight: bold;
+            color: #2E75B6;
+            background: #e8f4fd;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                padding: 0;
+            }
+            .survey-header {
+                background: #1F4E79 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .part-header {
+                background: #1F4E79 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .submit-section {
+                display: none;
+            }
+            .conditional-section {
+                display: block !important;
+                page-break-inside: avoid;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .survey-header {
+                padding: 25px;
+            }
+            .survey-header h1 {
+                font-size: 22px;
+            }
+            .survey-body {
+                padding: 20px;
+            }
+            .options {
+                grid-template-columns: 1fr;
+            }
+            .likert-scale {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            .likert-option {
+                min-width: 50px;
+            }
+            .conditional-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="survey-header">
+            <h1>의료기기 글로벌 협력연구 수요조사 설문지</h1>
+            <p class="subtitle">- 국내 의료기기 기업 대상 -</p>
+        </div>
+        
+        <div class="survey-body">
+            <div class="intro-box">
+                <p><strong>안녕하십니까.</strong></p>
+                <p>본 설문은 보건산업진흥원(KHIDI)에서 추진하는 「의료기기 글로벌 협력연구 사업 기획 연구」의 일환으로, 국내 의료기기 기업의 글로벌 협력연구 수요를 파악하기 위해 실시됩니다.</p>
+                <p>응답하신 내용은 향후 정부의 글로벌 협력연구 R&D 사업 기획 및 지원 정책 수립을 위한 기초자료로 활용되며, 통계법 제33조에 따라 비밀이 보장됩니다.</p>
+                <p>바쁘시더라도 귀중한 시간을 내어 응답해 주시면 감사하겠습니다.</p>
+            </div>
+            
+            <div class="response-guide">
+                ※ 응답 방식 안내: 해당되는 항목에 체크(√), 서술형은 빈칸에 직접 기재
+            </div>
+            
+            <!-- PART 1 -->
+            <div class="part-header">PART 1. 기업 기본현황</div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q1.</span>
+                    <span class="question-text">귀사의 기업 형태는 무엇입니까?</span>
+                    <span class="response-type">단일선택</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1_1">
+                        <label for="q1_1">스타트업 (창업 7년 이내)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1_2">
+                        <label for="q1_2">중소기업</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1_3">
+                        <label for="q1_3">중견기업</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" id="q1_4">
+                        <label for="q1_4">대기업</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q2.</span>
+                    <span class="question-text">귀사의 주력 제품 분야는 무엇입니까?</span>
+                    <span class="response-type">복수선택 가능</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_1">
+                        <label for="q2_1">체외진단기기 (IVD)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_2">
+                        <label for="q2_2">영상진단기기 (CT, MRI, 초음파 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_3">
+                        <label for="q2_3">AI·빅데이터 기반 SW 의료기기 (SaMD)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_4">
+                        <label for="q2_4">의료용 로봇 (수술로봇, 재활로봇 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_5">
+                        <label for="q2_5">디지털·웨어러블 헬스케어 기기</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_6">
+                        <label for="q2_6">이식형 의료기기</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q2" id="q2_7">
+                        <label for="q2_7">치료기기 (레이저, 중재시술 기기 등)</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q2" id="q2_8">
+                        <label for="q2_8">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q3.</span>
+                    <span class="question-text">귀사는 '혁신형 의료기기기업' 인증을 보유하고 있습니까?</span>
+                    <span class="response-type">단일선택</span>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-title">📌 혁신형 의료기기기업 인증 유형 안내</div>
+                    <ul>
+                        <li><strong>혁신선도형:</strong> 연간 매출 500억원 이상 기업, R&D 투자 매출액의 6% 이상</li>
+                        <li><strong>혁신도약형:</strong> 연간 R&D 투자 30억원 이상 또는 매출액의 8% 이상, 또는 혁신의료기기 지정 기업</li>
+                    </ul>
+                </div>
+                <div class="options single-column">
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3_1">
+                        <label for="q3_1">혁신선도형 (연간 매출 500억원 이상, R&D 투자 매출액의 6% 이상)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3_2">
+                        <label for="q3_2">혁신도약형 (연간 R&D 투자 30억원 이상 또는 매출액의 8% 이상)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3_3">
+                        <label for="q3_3">혁신도약형 - 혁신의료기기 지정 기업</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3_4">
+                        <label for="q3_4">인증 미보유 (신청 예정)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" id="q3_5">
+                        <label for="q3_5">인증 미보유 (신청 계획 없음)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q4.</span>
+                    <span class="question-text">귀사 제품이 '혁신의료기기' 또는 '혁신의료기기군'으로 지정되었거나 해당된다고 생각하십니까?</span>
+                    <span class="response-type">복수선택 가능</span>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-title">📌 혁신의료기기군 분류 안내 (의료기기산업법 제20조)</div>
+                    <ul>
+                        <li><strong>첨단기술군:</strong> AI·빅데이터, 의료로봇, 디지털·웨어러블, 융복합 영상진단·치료 기술 등</li>
+                        <li><strong>의료혁신군:</strong> 기존 치료법 대비 획기적 개선, 비침습/최소침습 기술, 환자 편익 개선 등</li>
+                        <li><strong>기술혁신군:</strong> 국내 기술 부족 분야, 수입대체 효과가 큰 고부가가치 품목</li>
+                        <li><strong>공익의료군:</strong> 희귀·난치성 질환 진단/치료, 보건의료 위기 대응 품목</li>
+                    </ul>
+                </div>
+                <div class="options single-column">
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_1">
+                        <label for="q4_1">혁신의료기기 지정 완료 (식약처)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_2" data-section="section-advanced">
+                        <label for="q4_2">첨단기술군 해당 (AI·빅데이터, 의료로봇, 디지털·웨어러블, 융복합 영상/치료 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_3" data-section="section-medical">
+                        <label for="q4_3">의료혁신군 해당 (기존 치료법 대비 획기적 개선, 비침습/최소침습 기술 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_4" data-section="section-tech">
+                        <label for="q4_4">기술혁신군 해당 (국내 기술 부족 분야, 수입대체 효과 큰 품목)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_5" data-section="section-public">
+                        <label for="q4_5">공익의료군 해당 (희귀·난치성 질환 진단/치료, 긴급 도입 필요 품목)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q4" id="q4_6">
+                        <label for="q4_6">해당 없음 / 잘 모르겠음</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== 첨단기술군 추가 질문 (2문항) ========== -->
+            <div id="section-advanced" class="conditional-section">
+                <div class="conditional-header">
+                    <span class="conditional-badge badge-advanced">A. 첨단기술군</span>
+                    <span class="conditional-title">첨단기술군 글로벌 협력연구 수요</span>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">A-1</span>
+                        <span class="question-text">귀사의 첨단기술 의료기기가 글로벌 협력연구를 필요로 하는 주된 이유는 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qA1" id="qA1_1">
+                            <label for="qA1_1">해외 다기관 임상데이터 확보 및 알고리즘/SW 성능 검증 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA1" id="qA1_2">
+                            <label for="qA1_2">글로벌 레퍼런스 데이터셋 접근 및 교차 검증 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA1" id="qA1_3">
+                            <label for="qA1_3">FDA/CE-MDR 등 해외 규제기관 인허가 대응 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA1" id="qA1_4">
+                            <label for="qA1_4">해외 선도 기관과의 원천기술 공동 R&D 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA1" id="qA1_5">
+                            <label for="qA1_5">현지 시장 적합 제품 현지화(Localization) 공동개발 필요</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qA1" id="qA1_6">
+                            <label for="qA1_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">A-2</span>
+                        <span class="question-text">귀사의 첨단기술 의료기기 글로벌 협력연구 시 정부에서 가장 필요한 지원은 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qA2" id="qA2_1">
+                            <label for="qA2_1">해외 의료기관 대상 다기관 임상검증 비용 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA2" id="qA2_2">
+                            <label for="qA2_2">글로벌 데이터셋·레지스트리 접근 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA2" id="qA2_3">
+                            <label for="qA2_3">해외 규제기관(FDA, CE 등) 인허가 컨설팅 및 비용 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA2" id="qA2_4">
+                            <label for="qA2_4">해외 선도 연구기관·기업 매칭 및 네트워크 구축 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qA2" id="qA2_5">
+                            <label for="qA2_5">원천기술·핵심부품 공동 R&D 비용 지원</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qA2" id="qA2_6">
+                            <label for="qA2_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== 의료혁신군 추가 질문 (2문항) ========== -->
+            <div id="section-medical" class="conditional-section">
+                <div class="conditional-header">
+                    <span class="conditional-badge badge-medical">B. 의료혁신군</span>
+                    <span class="conditional-title">의료혁신군 글로벌 협력연구 수요</span>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">B-1</span>
+                        <span class="question-text">귀사 제품의 의료혁신성 입증을 위해 국내 단독으로 수행하기 어려운 연구 영역은 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qB1" id="qB1_1">
+                            <label for="qB1_1">기존 치료법 대비 비교 임상시험(RCT) 수행</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB1" id="qB1_2">
+                            <label for="qB1_2">해외 대규모 환자 대상 실사용 데이터(RWD/RWE) 확보</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB1" id="qB1_3">
+                            <label for="qB1_3">건강경제성 평가(Cost-effectiveness) 근거 확보</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB1" id="qB1_4">
+                            <label for="qB1_4">글로벌 학회·저널 발표를 통한 국제적 학술 검증</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB1" id="qB1_5">
+                            <label for="qB1_5">해외 규제기관 가이드라인 충족 및 인증 획득</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qB1" id="qB1_6">
+                            <label for="qB1_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">B-2</span>
+                        <span class="question-text">귀사 제품의 의료혁신성을 해외에서 인정받기 위해 가장 필요한 글로벌 협력 활동은 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qB2" id="qB2_1">
+                            <label for="qB2_1">해외 유수 의료기관과의 공동 임상시험 수행</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB2" id="qB2_2">
+                            <label for="qB2_2">글로벌 KOL(Key Opinion Leader) 네트워크 구축 및 자문</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB2" id="qB2_3">
+                            <label for="qB2_3">해외 보험등재·수가 획득을 위한 근거 마련 연구</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB2" id="qB2_4">
+                            <label for="qB2_4">국제 학술대회 발표 및 SCI급 논문 공동 출판</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qB2" id="qB2_5">
+                            <label for="qB2_5">해외 의료기관의 시판 후 추적관찰(PMS) 연구</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qB2" id="qB2_6">
+                            <label for="qB2_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== 기술혁신군 추가 질문 (2문항) ========== -->
+            <div id="section-tech" class="conditional-section">
+                <div class="conditional-header">
+                    <span class="conditional-badge badge-tech">C. 기술혁신군</span>
+                    <span class="conditional-title">기술혁신군 글로벌 협력연구 수요</span>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">C-1</span>
+                        <span class="question-text">귀사 제품 또는 기술이 수입 대체 효과가 크다고 판단하는 이유는 무엇입니까?</span>
+                        <span class="response-type">복수선택</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qC1" id="qC1_1">
+                            <label for="qC1_1">해외 제품 독점 구조 (국내 공급업체 부재)</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC1" id="qC1_2">
+                            <label for="qC1_2">가격 경쟁력 확보 가능</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC1" id="qC1_3">
+                            <label for="qC1_3">국내 공급망 안정화 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC1" id="qC1_4">
+                            <label for="qC1_4">기술 종속 탈피 필요 (핵심 부품·소재의 국산화)</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC1" id="qC1_5">
+                            <label for="qC1_5">국가 전략 품목으로서 자립 필요성</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qC1" id="qC1_6">
+                            <label for="qC1_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">C-2</span>
+                        <span class="question-text">귀사가 기술자립 및 수입대체를 위해 글로벌 협력연구에서 가장 필요로 하는 지원은 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qC2" id="qC2_1">
+                            <label for="qC2_1">핵심 원천기술 확보를 위한 해외 선도기관 공동 R&D</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC2" id="qC2_2">
+                            <label for="qC2_2">핵심 부품·소재 국산화를 위한 기술이전·라이선싱 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC2" id="qC2_3">
+                            <label for="qC2_3">해외 특허·지식재산권 확보 및 분쟁 대응 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC2" id="qC2_4">
+                            <label for="qC2_4">글로벌 품질인증(ISO, GMP 등) 획득 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qC2" id="qC2_5">
+                            <label for="qC2_5">해외 전문인력 교류 및 기술연수 프로그램</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qC2" id="qC2_6">
+                            <label for="qC2_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ========== 공익의료군 추가 질문 (2문항) ========== -->
+            <div id="section-public" class="conditional-section">
+                <div class="conditional-header">
+                    <span class="conditional-badge badge-public">D. 공익의료군</span>
+                    <span class="conditional-title">공익의료군 글로벌 협력연구 수요</span>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">D-1</span>
+                        <span class="question-text">귀사가 공익의료(희귀·난치성 질환, 보건위기 대응) 분야에서 글로벌 협력연구를 필요로 하는 주된 이유는 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qD1" id="qD1_1">
+                            <label for="qD1_1">국내 환자 수 부족으로 임상시험 대상자 모집 어려움</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD1" id="qD1_2">
+                            <label for="qD1_2">해외 희귀질환 환자 레지스트리 접근 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD1" id="qD1_3">
+                            <label for="qD1_3">국제기구(WHO 등) 또는 해외 정부 기관과의 공동개발 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD1" id="qD1_4">
+                            <label for="qD1_4">글로벌 긴급사용 승인(EUA) 등 신속 인허가 경로 활용 필요</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD1" id="qD1_5">
+                            <label for="qD1_5">국제 공적개발원조(ODA)·인도적 지원 사업 연계 필요</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qD1" id="qD1_6">
+                            <label for="qD1_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sub-question">
+                    <div class="sub-question-title">
+                        <span class="sub-question-number">D-2</span>
+                        <span class="question-text">귀사가 공익의료 분야 글로벌 협력연구에서 정부에 가장 필요로 하는 지원은 무엇입니까?</span>
+                        <span class="response-type">복수선택, 최대 2개</span>
+                    </div>
+                    <div class="options single-column">
+                        <div class="option">
+                            <input type="checkbox" name="qD2" id="qD2_1">
+                            <label for="qD2_1">해외 희귀질환 전문 의료기관/연구기관 네트워크 구축 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD2" id="qD2_2">
+                            <label for="qD2_2">글로벌 희귀질환 환자 레지스트리 접근 및 임상 데이터 확보 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD2" id="qD2_3">
+                            <label for="qD2_3">국제기구·해외 정부 기관과의 공동개발 프로젝트 참여 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD2" id="qD2_4">
+                            <label for="qD2_4">글로벌 긴급사용 승인(EUA) 등 신속 인허가 절차 지원</label>
+                        </div>
+                        <div class="option">
+                            <input type="checkbox" name="qD2" id="qD2_5">
+                            <label for="qD2_5">ODA·국제 보건안보 사업 연계를 통한 해외 진출 지원</label>
+                        </div>
+                        <div class="option other-option">
+                            <input type="checkbox" name="qD2" id="qD2_6">
+                            <label for="qD2_6">기타:</label>
+                            <input type="text" placeholder="직접 입력">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PART 2 -->
+            <div class="part-header">PART 2. 글로벌 협력연구 필요성 인식</div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q5.</span>
+                    <span class="question-text">귀사의 글로벌 시장 진출 또는 해외 연구협력을 위해 '해외 기관과의 공동연구(글로벌 협력연구)'가 필요하다고 생각하십니까?</span>
+                    <span class="response-type">5점 척도</span>
+                </div>
+                <div class="likert-container">
+                    <div class="likert-labels">
+                        <span>전혀 불필요</span>
+                        <span>매우 필요</span>
+                    </div>
+                    <div class="likert-scale">
+                        <div class="likert-option">
+                            <input type="radio" name="q5" id="q5_1">
+                            <span>①</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q5" id="q5_2">
+                            <span>②</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q5" id="q5_3">
+                            <span>③</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q5" id="q5_4">
+                            <span>④</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q5" id="q5_5">
+                            <span>⑤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q6.</span>
+                    <span class="question-text">귀사는 현재 해외 기관과의 공동연구(글로벌 협력연구) 경험이 있습니까?</span>
+                    <span class="response-type">단일선택</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6_1">
+                        <label for="q6_1">현재 진행 중</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6_2">
+                        <label for="q6_2">과거 수행 경험 있음 (현재 종료)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6_3">
+                        <label for="q6_3">계획 중 (파트너 탐색 단계)</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" id="q6_4">
+                        <label for="q6_4">경험 없음</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PART 3 -->
+            <div class="part-header">PART 3. 글로벌 협력연구 필요 이유 및 애로사항</div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q7.</span>
+                    <span class="question-text">귀사가 글로벌 협력연구가 필요하다고 생각하는 주된 이유는 무엇입니까?</span>
+                    <span class="response-type">복수선택, 최대 3개</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_1">
+                        <label for="q7_1">해외 임상데이터 확보 (해외 임상시험·성능검증)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_2">
+                        <label for="q7_2">해외 인허가·규제 대응 (FDA, CE-MDR 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_3">
+                        <label for="q7_3">해외 보험등재·수가 획득 지원</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_4">
+                        <label for="q7_4">글로벌 시장 진출 및 현지화 전략</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_5">
+                        <label for="q7_5">원천기술·핵심부품 공동 개발</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_6">
+                        <label for="q7_6">해외 선도 연구기관과 기술 격차 해소</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q7" id="q7_7">
+                        <label for="q7_7">글로벌 레퍼런스 및 네트워크 확보</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q7" id="q7_8">
+                        <label for="q7_8">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q8.</span>
+                    <span class="question-text">귀사가 글로벌 협력연구를 추진하는 데 있어 가장 큰 애로사항은 무엇입니까?</span>
+                    <span class="response-type">복수선택, 최대 3개</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_1">
+                        <label for="q8_1">해외 협력기관 발굴 및 네트워크 부족</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_2">
+                        <label for="q8_2">연구비용(해외 임상비용 등) 부담</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_3">
+                        <label for="q8_3">해외 인허가·규제 정보 및 전문인력 부족</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_4">
+                        <label for="q8_4">언어·문화 장벽 및 계약 협상 어려움</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_5">
+                        <label for="q8_5">지식재산권(IP) 보호 및 기술유출 우려</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q8" id="q8_6">
+                        <label for="q8_6">국내 정부 지원 사업 정보 부족</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q8" id="q8_7">
+                        <label for="q8_7">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q9.</span>
+                    <span class="question-text">귀사가 국내 기업 단독으로 수행하기 어렵다고 판단하는 연구·사업 영역은 무엇입니까?</span>
+                    <span class="response-type">복수선택, 최대 3개</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_1">
+                        <label for="q9_1">대규모 해외 다기관 임상시험</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_2">
+                        <label for="q9_2">해외 규제기관(FDA, CE 등) 인허가 획득</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_3">
+                        <label for="q9_3">해외 보험등재 및 수가 획득</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_4">
+                        <label for="q9_4">원천기술·핵심부품 자체 개발</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_5">
+                        <label for="q9_5">시판 후 조사(PMS) 및 Real World Data 수집</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q9" id="q9_6">
+                        <label for="q9_6">글로벌 마케팅 및 유통채널 확보</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q9" id="q9_7">
+                        <label for="q9_7">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PART 4 -->
+            <div class="part-header">PART 4. 글로벌 협력연구 수요 구체화</div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q10.</span>
+                    <span class="question-text">귀사가 글로벌 협력연구를 희망하는 국가(지역)는 어디입니까?</span>
+                    <span class="response-type">복수선택 가능</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_1">
+                        <label for="q10_1">미국</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_2">
+                        <label for="q10_2">유럽 (EU, 영국 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_3">
+                        <label for="q10_3">일본</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_4">
+                        <label for="q10_4">중국</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_5">
+                        <label for="q10_5">동남아시아 (베트남, 인도네시아, 태국 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_6">
+                        <label for="q10_6">중동 (UAE, 사우디 등)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q10" id="q10_7">
+                        <label for="q10_7">중남미 (브라질, 멕시코 등)</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q10" id="q10_8">
+                        <label for="q10_8">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q11.</span>
+                    <span class="question-text">귀사가 협력을 희망하는 해외 파트너 유형은 무엇입니까?</span>
+                    <span class="response-type">복수선택 가능</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_1">
+                        <label for="q11_1">해외 대학/연구기관</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_2">
+                        <label for="q11_2">해외 병원/의료기관</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_3">
+                        <label for="q11_3">해외 의료기기 기업</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_4">
+                        <label for="q11_4">해외 임상시험수탁기관(CRO)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_5">
+                        <label for="q11_5">해외 규제 컨설팅 기관</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q11" id="q11_6">
+                        <label for="q11_6">해외 정부기관/공공기관</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q11" id="q11_7">
+                        <label for="q11_7">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q12.</span>
+                    <span class="question-text">귀사가 희망하는 글로벌 협력연구의 주요 내용(연구 목적)은 무엇입니까?</span>
+                    <span class="response-type">복수선택, 최대 3개</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_1">
+                        <label for="q12_1">해외 임상시험 수행 (유효성·안전성 검증)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_2">
+                        <label for="q12_2">해외 인허가 획득 지원 연구</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_3">
+                        <label for="q12_3">해외 보험등재 근거 마련 연구</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_4">
+                        <label for="q12_4">현지 적용 기술·제품 공동개발</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_5">
+                        <label for="q12_5">시판 후 임상 추적관찰 연구 (Real World Data)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q12" id="q12_6">
+                        <label for="q12_6">원천기술 확보를 위한 공동 R&D</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q12" id="q12_7">
+                        <label for="q12_7">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PART 5 -->
+            <div class="part-header">PART 5. 정부 지원 필요 영역 및 참여 의향</div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q13.</span>
+                    <span class="question-text">귀사가 정부의 글로벌 협력연구 R&D 사업에서 가장 필요로 하는 지원 내용은 무엇입니까?</span>
+                    <span class="response-type">복수선택, 최대 3개</span>
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_1">
+                        <label for="q13_1">해외 협력기관 발굴·매칭 지원</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_2">
+                        <label for="q13_2">해외 임상시험 비용 지원</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_3">
+                        <label for="q13_3">해외 인허가·규제 컨설팅</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_4">
+                        <label for="q13_4">해외 보험등재·수가 획득 지원</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_5">
+                        <label for="q13_5">지식재산권(IP)·기술이전 계약 지원</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="q13" id="q13_6">
+                        <label for="q13_6">글로벌 협력연구 전담 인력 지원</label>
+                    </div>
+                    <div class="option other-option">
+                        <input type="checkbox" name="q13" id="q13_7">
+                        <label for="q13_7">기타:</label>
+                        <input type="text" placeholder="직접 입력">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q14.</span>
+                    <span class="question-text">정부 R&D 사업 참여 시 귀사가 적정하다고 생각하는 연간 지원 규모는 얼마입니까?</span>
+                    <span class="response-type">단일선택</span>
+                </div>
+                <div class="reference-note">
+                    * 참고: 기존 '혁신형 의료기기기업 기술상용화 지원 사업' 지원규모 - 국제협력연구 트랙: 연 5억원, 해외임상시험 트랙: 연 6억원
+                </div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q14" id="q14_1">
+                        <label for="q14_1">3억원 미만</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" id="q14_2">
+                        <label for="q14_2">3억원 ~ 5억원</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" id="q14_3">
+                        <label for="q14_3">5억원 ~ 7억원</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" id="q14_4">
+                        <label for="q14_4">7억원 ~ 10억원</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" id="q14_5">
+                        <label for="q14_5">10억원 이상</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q15.</span>
+                    <span class="question-text">향후 정부의 '의료기기 글로벌 협력연구 지원 사업'이 신설될 경우, 귀사의 참여 의향은 어느 정도입니까?</span>
+                    <span class="response-type">5점 척도</span>
+                </div>
+                <div class="likert-container">
+                    <div class="likert-labels">
+                        <span>전혀 없음</span>
+                        <span>매우 높음</span>
+                    </div>
+                    <div class="likert-scale">
+                        <div class="likert-option">
+                            <input type="radio" name="q15" id="q15_1">
+                            <span>①</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q15" id="q15_2">
+                            <span>②</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q15" id="q15_3">
+                            <span>③</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q15" id="q15_4">
+                            <span>④</span>
+                        </div>
+                        <div class="likert-option">
+                            <input type="radio" name="q15" id="q15_5">
+                            <span>⑤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-title">
+                    <span class="question-number">Q16.</span>
+                    <span class="question-text">귀사의 글로벌 협력연구 수요 또는 정부 지원 정책에 대해 추가로 건의하실 사항이 있으시면 자유롭게 기재해 주십시오.</span>
+                    <span class="response-type">서술형</span>
+                </div>
+                <div class="textarea-container">
+                    <textarea placeholder="자유롭게 의견을 기재해 주세요."></textarea>
+                </div>
+            </div>
+            
+            <div class="thank-you">
+                <p>설문에 응해 주셔서 진심으로 감사드립니다.</p>
+            </div>
+            
+            <div class="respondent-info">
+                <h3>▣ 응답자 정보 (선택사항)</h3>
+                <table class="info-table">
+                    <tr>
+                        <th>기업명</th>
+                        <td><input type="text" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <th>응답자 성명</th>
+                        <td><input type="text" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <th>직책/부서</th>
+                        <td><input type="text" placeholder=""></td>
+                    </tr>
+                    <tr>
+                        <th>연락처</th>
+                        <td><input type="text" placeholder=""></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="submit-section">
+                <button class="submit-btn" type="button" onclick="alert('설문이 제출되었습니다. 감사합니다.')">설문 제출</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ========== Q4 조건부 섹션 표시 로직 ==========
+        const conditionalCheckboxes = {
+            'q4_2': 'section-advanced',  // 첨단기술군
+            'q4_3': 'section-medical',   // 의료혁신군
+            'q4_4': 'section-tech',      // 기술혁신군
+            'q4_5': 'section-public'     // 공익의료군
+        };
+        
+        // Q4 체크박스 변경 이벤트 리스너
+        Object.keys(conditionalCheckboxes).forEach(checkboxId => {
+            const checkbox = document.getElementById(checkboxId);
+            const sectionId = conditionalCheckboxes[checkboxId];
+            const section = document.getElementById(sectionId);
+            
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    section.classList.add('active');
+                    // 스크롤 애니메이션
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 100);
+                } else {
+                    section.classList.remove('active');
+                    // 섹션 내 입력값 초기화
+                    clearSectionInputs(section);
+                }
+            });
+        });
+        
+        // 섹션 내 입력값 초기화 함수
+        function clearSectionInputs(section) {
+            const radios = section.querySelectorAll('input[type="radio"]');
+            const checkboxes = section.querySelectorAll('input[type="checkbox"]');
+            const textInputs = section.querySelectorAll('input[type="text"]');
+            
+            radios.forEach(radio => radio.checked = false);
+            checkboxes.forEach(checkbox => checkbox.checked = false);
+            textInputs.forEach(input => input.value = '');
+        }
+        
+        // Q4 "해당 없음" 선택 시 다른 항목 해제 및 조건부 섹션 숨김
+        const q4None = document.getElementById('q4_6');
+        const q4Others = ['q4_1', 'q4_2', 'q4_3', 'q4_4', 'q4_5'].map(id => document.getElementById(id));
+        
+        q4None.addEventListener('change', function() {
+            if (this.checked) {
+                q4Others.forEach(cb => {
+                    cb.checked = false;
+                    // 조건부 섹션도 숨김
+                    if (conditionalCheckboxes[cb.id]) {
+                        const section = document.getElementById(conditionalCheckboxes[cb.id]);
+                        section.classList.remove('active');
+                        clearSectionInputs(section);
+                    }
+                });
+            }
+        });
+        
+        q4Others.forEach(cb => {
+            cb.addEventListener('change', function() {
+                if (this.checked) {
+                    q4None.checked = false;
+                }
+            });
+        });
+        
+        // ========== 최대 선택 제한 로직 ==========
+        // 최대 3개 선택 제한 문항
+        const maxThreeQuestions = ['q7', 'q8', 'q9', 'q12', 'q13'];
+        
+        maxThreeQuestions.forEach(qName => {
+            const checkboxes = document.querySelectorAll(`input[name="${qName}"]`);
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checked = document.querySelectorAll(`input[name="${qName}"]:checked`);
+                    if (checked.length > 3) {
+                        this.checked = false;
+                        alert('최대 3개까지만 선택 가능합니다.');
+                    }
+                });
+            });
+        });
+        
+        // 최대 2개 선택 제한 문항 (추가 질문)
+        const maxTwoQuestions = ['qA1', 'qA2', 'qB1', 'qB2', 'qC2', 'qD1', 'qD2'];
+        
+        maxTwoQuestions.forEach(qName => {
+            const checkboxes = document.querySelectorAll(`input[name="${qName}"]`);
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const checked = document.querySelectorAll(`input[name="${qName}"]:checked`);
+                    if (checked.length > 2) {
+                        this.checked = false;
+                        alert('최대 2개까지만 선택 가능합니다.');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
